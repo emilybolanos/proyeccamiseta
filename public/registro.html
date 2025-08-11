@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de nuevos usuarios</title>
+    <style>
+  body {
+    background: linear-gradient(135deg, #d0f0ec, #e0f7f4); /* degradado suave menta-agua */
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .form-container {
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    width: 90%;
+    max-width: 420px;
+    transition: transform 0.2s ease;
+  }
+
+  .form-container:hover {
+    transform: scale(1.01);
+  }
+
+  h2 {
+    text-align: center;
+    color: #009688;
+    margin-bottom: 30px;
+    font-weight: 600;
+    font-size: 24px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    padding: 14px 16px;
+    border: 1.5px solid #b2dfdb;
+    border-radius: 12px;
+    background-color: #f1fffe;
+    font-size: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    border-color: #4db6ac;
+    box-shadow: 0 0 6px rgba(77, 182, 172, 0.3);
+    outline: none;
+  }
+
+  input[type="button"] {
+    padding: 14px;
+    background-color: #26c6da;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+
+  input[type="button"]:hover {
+    background-color: #00acc1;
+    transform: translateY(-1px);
+  }
+
+  input[type="button"]:active {
+    transform: scale(0.98);
+  }
+  </style>
+</head>
+<body>
+   <div class="form-container">
+  <h2>Registro de Usuario</h2>
+  <div class="form-group">
+    <input type="text" id="txt_nombre" placeholder="Escriba el nombre">
+    <input type="email" id="txt_email" placeholder="Escriba el email">
+    <input type="password" id="txt_clave" placeholder="Escriba la clave">
+    <input type="button" value="Registrarse" onclick="registro()">
+  </div>
+</div>
+    <script type="text/javascript">
+    function registro()
+    {
+    nombreinput = document.getElementById("txt_nombre").value;
+    emailinput = document.getElementById("txt_email").value;
+    passinput = document.getElementById("txt_clave").value;
+    fetch('/api/usuarios', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nombre: nombreinput, email: emailinput, clave: passinput })
+    })
+    .then(response => response.json())
+    .then(data => {
+    console.log('Usuario creado:', data);
+    alert("usuario creado")
+    });
+    }
+    </script>  
+</body>
+</html>

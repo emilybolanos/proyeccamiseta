@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #d0f0ec, #e0f7f4);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      width: 90%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    form:hover {
+      transform: scale(1.01);
+    }
+
+    h2 {
+      text-align: center;
+      color: #009688;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 24px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      padding: 14px 16px;
+      border: 1.5px solid #b2dfdb;
+      border-radius: 12px;
+      background-color: #f1fffe;
+      font-size: 15px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #4db6ac;
+      box-shadow: 0 0 6px rgba(77, 182, 172, 0.3);
+      outline: none;
+    }
+
+    button {
+      padding: 14px;
+      background-color: #26c6da;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #00acc1;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #mensaje {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="formLogin">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Correo electrónico" required>
+    <input type="password" id="clave" placeholder="Contraseña" required>
+    <button type="submit">Iniciar sesión</button>
+    <p id="mensaje"></p>
+  </form>
+
+  <script>
+    document.getElementById('formLogin').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const datos = {
+        email: document.getElementById('email').value,
+        clave: document.getElementById('clave').value
+      };
+
+      try {
+        const respuesta = await fetch('/api/usuarios/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+          document.getElementById('mensaje').innerText = resultado.error || 'Credenciales inválidas';
+          return;
+        }
+
+        localStorage.setItem('token', resultado.token);
+        document.getElementById('mensaje').innerText = '¡Inicio de sesión exitoso!';
+
+        const token = localStorage.getItem('token');
+        location.href = `/camiseta?token=${encodeURIComponent(token)}`;
+      } catch (error) {
+        console.error('Error al iniciar sesión:', error);
+        document.getElementById('mensaje').innerText = 'Ocurrió un error en el servidor.';
+      }
+    });
+  </script>
+</body>
+</html>
